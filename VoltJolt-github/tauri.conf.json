@@ -1,0 +1,3 @@
+{"productName":"VoltJolt","version":"0.18.0","identifier":"com.voltjolt.client",
+"build":{"frontendDist":"ui"},"app":{"windows":[]},
+"bundle":{"active":false,"icon":["icons/icon.ico","icons/icon.png"]}}

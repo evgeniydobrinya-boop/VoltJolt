@@ -1,0 +1,91 @@
+/* Цвета VoltJolt. Меняй тут */
+:root{--vj-bg:#120c22;--vj-card:#1e1538;--vj-text:#f1ecff;--vj-accent:#b388ff}
+*{
+  --theme-darkest:color-mix(in srgb,var(--vj-bg),black 50%)!important;
+  --theme-darker:var(--vj-bg)!important;
+  --theme-dark:var(--vj-card)!important;
+  --theme-bg:var(--vj-card)!important;
+  --theme-bg-actual:var(--vj-card)!important;
+  --theme-bg-offset:var(--vj-bg)!important;
+  --theme-bg-subtle:color-mix(in srgb,var(--vj-card),white 8%)!important;
+  --theme-fg:var(--vj-text)!important;
+  --theme-fg-muted:color-mix(in srgb,var(--vj-text),var(--vj-bg) 40%)!important;
+  --theme-highlight:var(--vj-accent)!important;
+  --theme-highlight-fg:#120c22!important;
+  --theme-link:var(--vj-accent)!important;
+  --theme-bi-bg:var(--vj-accent)!important;
+  --theme-bi-fg:#120c22!important;
+}
+body{background:var(--vj-bg)!important}
+button,.button,input,textarea{border-radius:14px!important}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--vj-bg)}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--vj-card),white 15%);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--vj-accent)}
+::selection{background:var(--vj-accent);color:#120c22}
+
+/* Плавное открытие меню */
+.popper-content{animation:vj-pop .18s ease-out}
+@keyframes vj-pop{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+
+/* Анимации */
+@media (prefers-reduced-motion:no-preference){
+  .post-card,[class*="feed-item"]{animation:vj-in .5s cubic-bezier(.2,.8,.2,1)}
+  button,.button{transition:transform .18s,box-shadow .18s,filter .18s!important}
+  button:hover,.button:hover{transform:translateY(-2px);box-shadow:0 6px 18px color-mix(in srgb,var(--vj-accent),transparent 65%)}
+  button:active,.button:active{transform:scale(.94)}
+  .navbar-item img{transition:transform .3s cubic-bezier(.2,.9,.3,1.6)}
+  .navbar-item:hover img{transform:rotate(-8deg) scale(1.12)}
+}
+@keyframes vj-in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes vj-fade{from{opacity:0}}
+
+/* Цитата-ответ */
+.content-viewer .vj-quote{display:block;border-left:3px solid var(--vj-accent);border-radius:8px;padding:4px 10px;margin-bottom:4px;font-size:.88em;background:color-mix(in srgb,var(--vj-accent),transparent 85%)}
+/* боковые панели и окна всегда непрозрачные */
+.shell-pane,.modal-content{background-color:var(--vj-bg)!important}
+
+/* Чат */
+.chat-window-output{animation:vj-chat .4s ease-out}
+.chat-window-output-item{animation:vj-msg .4s cubic-bezier(.2,.9,.25,1.25) backwards;transform-origin:left bottom}
+.chat-window-send .-top-indicators:not(:has(.-editing))::before{content:'';display:inline-block;width:6px;height:6px;margin:0 22px 1px 2px;border-radius:50%;animation:vj-dots 1s infinite linear}
+@keyframes vj-chat{from{opacity:0}}
+@keyframes vj-msg{from{opacity:0;transform:translateY(26px) scale(.85)}}
+@keyframes vj-dots{
+  0%,100%{background:var(--vj-accent);box-shadow:9px 0 color-mix(in srgb,var(--vj-accent),transparent 65%),18px 0 color-mix(in srgb,var(--vj-accent),transparent 65%)}
+  33%{background:color-mix(in srgb,var(--vj-accent),transparent 65%);box-shadow:9px 0 var(--vj-accent),18px 0 color-mix(in srgb,var(--vj-accent),transparent 65%)}
+  66%{background:color-mix(in srgb,var(--vj-accent),transparent 65%);box-shadow:9px 0 color-mix(in srgb,var(--vj-accent),transparent 65%),18px 0 var(--vj-accent)}
+}
+
+/* Карточка профиля Game Jolt по наведению: выключена, есть своя */
+.popper-wrapper:has(.user-card){display:none!important}
+
+.content-viewer br.vj-br{display:none}
+
+/* Статья разворачивается плавно */
+.post-text{interpolate-size:allow-keywords}
+.post-text>.page-cut+.content-viewer{overflow:hidden;animation:vj-unroll 1.1s cubic-bezier(.3,.7,.3,1)}
+@keyframes vj-unroll{from{height:0;opacity:0}}
+
+/* Мои сообщения справа */
+.chat-window-output-item.vj-mine .-item-container-wrapper{flex-direction:row-reverse;margin-left:0!important;margin-right:38px!important}
+.chat-window-output-item.vj-mine .-item-container{flex-direction:row-reverse}
+.chat-window-output-item.vj-mine>:not(.-item-container-wrapper){left:auto!important;right:0!important}
+.chat-window-output-item.vj-mine .-item-decorator{background-color:color-mix(in srgb,var(--vj-accent),var(--vj-card) 70%)!important}
+.chat-window-output-item.vj-mine .-floating-data-left{right:auto!important;left:100%!important}
+.chat-window-output-item.vj-mine{transform-origin:right bottom}
+
+/* Все кнопки и значки живые */
+#shell-cbar a,#shell-cbar button,#shell-cbar img,.navbar-item,.jolticon{transition:scale .2s,rotate .25s,filter .2s}
+#shell-cbar a:hover,#shell-cbar button:hover,.navbar-item:hover{scale:1.1;filter:brightness(1.25)}
+button:hover>.jolticon,a:hover>.jolticon{rotate:-10deg;scale:1.2}
+/* Эффекты выключены */
+.vj-nosnow .vj-snow{display:none}
+html.vj-noanim *,html.vj-noanim *::before{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+/* Узкое окно */
+@media (max-width:600px){.chat-window-output-item.vj-mine .-item-container-wrapper{margin-right:32px!important}}
+
+/* Фильтр ленты и компактный режим */
+.vj-hidden{display:none!important}
+.vj-compact #shell-body{zoom:.86}
+.vj-compact .chat-window-output{zoom:.88}
