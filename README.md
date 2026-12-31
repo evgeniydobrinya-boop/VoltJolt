@@ -2,6 +2,7 @@
 UNOFICIAL Gamejolt client on Rust + Tauri
 VoltJolt 0.18 (бета) для Windows 10 и 11
 Неофициальный клиент Game Jolt. Не связан с Game Jolt.
+<img width="1280" height="720" alt="photo_2026-12-31_14-53-25" src="https://github.com/user-attachments/assets/9fd18fee-19dc-4f4f-98fa-2e97d61626ba" />
 
 ЗАПУСК
 1. Распакуй архив целиком.
